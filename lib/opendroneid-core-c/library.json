@@ -1,0 +1,11 @@
+{
+  "name": "opendroneid-core-c",
+  "version": "0.0.0",
+  "description": "Open Drone ID core C library (vendored from github.com/opendroneid/opendroneid-core-c)",
+  "license": "Apache-2.0",
+  "build": {
+    "srcDir": "libopendroneid",
+    "includeDir": "libopendroneid",
+    "flags": ["-DODID_DISABLE_PRINTF", "-include time.h"]
+  }
+}
