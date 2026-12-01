@@ -25,6 +25,16 @@ firmware were built step by step together with an AI assistant. See [docs/design
   every 10 s.
 - Nothing is stored. Operator ID and pilot position are personal data (GDPR/AVG).
 
+## Screenshots
+
+The web page with two test drones (one with full data, one reporting an emergency before its Basic ID arrived):
+
+| Phone | Phone, dark mode |
+|---|---|
+| <img src="docs/screenshots/phone.png" width="300"> | <img src="docs/screenshots/phone-dark.png" width="300"> |
+
+Desktop: [docs/screenshots/desktop.png](docs/screenshots/desktop.png)
+
 ## Hardware
 
 - YD-ESP32-S3 style board with ESP32-S3-N16R8 (16 MB flash, 8 MB PSRAM), onboard antenna
