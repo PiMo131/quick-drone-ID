@@ -21,5 +21,6 @@
 // Serial debug output (115200 baud, on both USB ports)
 #define CFG_SERIAL_FRAMES     1        // one JSON line per decoded frame
 #define CFG_SUMMARY_EVERY_MS  10000UL  // one line per drone + heap every 10 s
+#define CFG_SERIAL_TABLE_MS   1000UL   // "@drones {json}" on native USB for tools/usb_viewer.py, 0 = off
 
 #define FW_VERSION            "1.0.0"

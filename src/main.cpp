@@ -12,6 +12,8 @@
 
 static DroneTable table;
 static char ssid[32];
+static char *tableJson;
+static const size_t TABLE_JSON_SIZE = 48 * 1024;
 
 // Log to the native USB port (Serial) and the COM port (Serial0) at the same time,
 // so the serial monitor works whichever USB-C port is plugged in.
@@ -86,6 +88,7 @@ void setup() {
     for (;;) delay(1000);
   }
   webBegin(&table);
+  tableJson = (char *)ps_malloc(TABLE_JSON_SIZE);
   logf("Wi-Fi AP \"%s\" password \"%s\" on channel %d, open http://%s/\n", ssid, CFG_AP_PASSWORD,
        CFG_WIFI_CHANNEL, WiFi.softAPIP().toString().c_str());
   logf("Listening for Remote ID on Bluetooth and Wi-Fi channel %d\n", CFG_WIFI_CHANNEL);
@@ -119,6 +122,20 @@ void loop() {
     lastSummary = now;
     logSummary(now);
   }
+#if CFG_SERIAL_TABLE_MS
+  // Same JSON as /api/drones, so tools/usb_viewer.py can show the web page over USB.
+  // Native USB only: at 115200 baud the COM port would stall the loop with a full table.
+  static uint32_t lastTable = 0;
+  if (tableJson && now - lastTable >= CFG_SERIAL_TABLE_MS) {
+    lastTable = now;
+    size_t n = droneTableToJson(table, radioCounters, now, tableJson, TABLE_JSON_SIZE);
+    if (n && Serial) {
+      Serial.print("@drones ");
+      Serial.write((const uint8_t *)tableJson, n);
+      Serial.print('\n');
+    }
+  }
+#endif
   ledUpdate(now, table.count(), table.anyEmergency());
   webLoop();
 }
