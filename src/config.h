@@ -15,7 +15,9 @@
 #define CFG_AP_MAX_CLIENTS    4
 
 // RGB LED (WS2812 on GPIO48 on the YD-ESP32-S3)
-#define CFG_LED_PIN           48
+#ifndef CFG_LED_PIN
+#define CFG_LED_PIN           48       // set per board in platformio.ini (C5: 27)
+#endif
 #define CFG_LED_BRIGHTNESS    40       // 0..255 cap for any colour channel
 
 // Serial debug output (115200 baud, on both USB ports)

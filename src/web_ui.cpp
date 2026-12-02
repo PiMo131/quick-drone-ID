@@ -11,7 +11,7 @@ static WebServer server(80);
 static DNSServer dns;
 static const DroneTable *tbl;
 static char *jsonBuf;
-static const size_t JSON_BUF_SIZE = 48 * 1024;
+static size_t JSON_BUF_SIZE = 48 * 1024;  // 16 KB on boards without PSRAM, see webBegin
 
 static void sendPage() {
   server.sendHeader("Cache-Control", "no-cache");
@@ -27,8 +27,11 @@ static void sendDrones() {
 
 void webBegin(const DroneTable *table) {
   tbl = table;
-  jsonBuf = (char *)ps_malloc(JSON_BUF_SIZE);
-  if (!jsonBuf) jsonBuf = (char *)malloc(JSON_BUF_SIZE);
+  jsonBuf = psramFound() ? (char *)ps_malloc(JSON_BUF_SIZE) : nullptr;
+  if (!jsonBuf) {
+    JSON_BUF_SIZE = 16 * 1024;
+    jsonBuf = (char *)malloc(JSON_BUF_SIZE);
+  }
   server.on("/", sendPage);
   server.on("/api/drones", sendDrones);
   // Captive portal: phones that probe for internet get the page
