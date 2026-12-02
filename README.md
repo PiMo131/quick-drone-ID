@@ -50,6 +50,12 @@ pio device monitor         # serial log
 pio test -e native         # unit tests of the parsers, drone table and JSON on your PC
 ```
 
+Watch on this computer without joining the board's Wi-Fi: plug the board into its native
+USB port and run `~/.platformio/penv/bin/python tools/usb_viewer.py`, then open
+<http://localhost:8080>. The firmware sends the drone table as one `@drones {json}` line per
+second on native USB, and the script serves the same page as the board. Starting the script
+may reset the board once.
+
 No drone at hand? On a Linux PC with Bluetooth, `sudo tools/ble_test_beacon.sh 60` sends a
 fixed TEST drone as Bluetooth Remote ID for 60 seconds, at normal Bluetooth power. Use it on
 the bench only.
